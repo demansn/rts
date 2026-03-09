@@ -157,7 +157,7 @@ PlaybackController.prototype.stepActiveObjects = function() {
 
 PlaybackController.prototype.removeActiveObjects = function() {
 	var newAOs = [];
-	for(i = 0; i < this.activeObjects.length; i++){
+	for(var i = 0; i < this.activeObjects.length; i++){
 		var aoID = this.activeObjects[i].ID;
 		if(this.aosToRemove[aoID]){
 			this.aosToRemove[aoID] = false;
