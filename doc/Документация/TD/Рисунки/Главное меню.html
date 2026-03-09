@@ -1,0 +1,225 @@
+<html>
+<head>
+<meta charset="utf8">
+<style>
+body{margin:0}
+.but{
+width:42%;
+height:13%;
+position:absolute;
+background-color:white;
+border:1px solid black;
+border-radius:10px;
+text-align:center;
+}
+.but1{
+width:30%;
+height:100%;
+position:absolute;
+margin-left:2%;
+background-color:white;
+border:1px solid black;
+border-radius:10px;
+text-align:center;
+}
+.but2{
+background-color:green;
+}
+.but:active{
+background-color:grey;
+}
+.but:hover{
+padding-left:4px;
+}
+</style>
+</head>
+<body onload='start();'>
+</body>
+</html>
+
+<script>
+var cont = null;
+function start(){
+cont=document.body.appendChild(document.createElement('div'));
+cont.id = 'container';
+cont.style.width = '100%';
+cont.style.height = cont.offsetWidth / 1.7 +'px';
+cont.style.top += (document.body.offsetHeight - cont.offsetHeight) /2;
+cont.style.position = 'absolute';
+document.body.style.backgroundColor = 'black';
+cont.style.backgroundImage = 'url(http://stat18.privet.ru/lr/0a19ddbab22dbe5bb69d097c21f77205)';
+cont.style.backgroundSize = '100% 100%';
+cont.style.float="left";
+
+//alert(cont.offsetWidth+'x'+cont.offsetHeight);
+main();
+}
+
+
+var playb=null;
+var optb=null;
+var prev=null;
+var prevb = null;
+
+function main(){
+cont.innerHTML = '';//clear
+playb = cont.appendChild(document.createElement('div'));
+playb.classList.add('but');
+playb.style.left = '100%';
+playb.style.top = '100%';
+playb.style.marginLeft = '-'+(playb.offsetWidth+25);
+playb.style.marginTop = '-'+(playb.offsetHeight+20);
+playb.style.lineHeight=playb.offsetHeight+'px';
+playb.innerHTML = 'Играть';
+playb.onclick=playmenu;
+
+optb = cont.appendChild(document.createElement('div'));
+optb.classList.add('but');
+optb.style.left = '100%';
+optb.style.top = '100%';
+optb.style.marginLeft = '-'+(optb.offsetWidth+25);
+optb.style.marginTop = '-'+(optb.offsetHeight*2+50);
+optb.style.lineHeight=optb.offsetHeight+'px';
+optb.innerHTML = 'Опции';
+optb.onclick=menuopt;
+
+prevb = cont.appendChild(document.createElement('div'));
+prevb.classList.add('but');
+prevb.style.left = '100%';
+prevb.style.top = '100%';
+prevb.style.marginLeft = '-'+(prevb.offsetWidth+25);
+prevb.style.marginTop = '-'+(prevb.offsetHeight*3+70);
+prevb.style.lineHeight=prevb.offsetHeight+'px';
+prevb.innerHTML = 'Выйти';
+prevb.onclick=back;
+prev = null;
+}
+
+
+var newgame=null;
+var levelchoose=null;
+
+function playmenu(){
+cont.innerHTML = '';//clear
+playb = cont.appendChild(document.createElement('div'));
+playb.classList.add('but');
+playb.style.left = '100%';
+playb.style.top = '100%';
+playb.style.marginLeft = '-'+(playb.offsetWidth+25);
+playb.style.marginTop = '-'+(playb.offsetHeight+20);
+playb.style.lineHeight=playb.offsetHeight+'px';
+playb.innerHTML = 'Играть';
+playb.onclick=(function(){alert('play the last level');});
+
+levelchoose = cont.appendChild(document.createElement('div'));
+levelchoose.classList.add('but');
+levelchoose.style.left = '100%';
+levelchoose.style.top = '100%';
+levelchoose.style.marginLeft = '-'+(levelchoose.offsetWidth+25);
+levelchoose.style.marginTop = '-'+(levelchoose.offsetHeight*2+50);
+levelchoose.style.lineHeight=levelchoose.offsetHeight+'px';
+levelchoose.innerHTML = 'Выбрать уровень';
+levelchoose.onclick=levelmenu;
+
+newgame = cont.appendChild(document.createElement('div'));
+newgame.classList.add('but');
+newgame.style.left = '100%';
+newgame.style.top = '100%';
+newgame.style.marginLeft = '-'+(newgame.offsetWidth+25);
+newgame.style.marginTop = '-'+(newgame.offsetHeight*3+70);
+newgame.style.lineHeight=newgame.offsetHeight+'px';
+newgame.innerHTML = 'Начать заного';
+newgame.onclick=(function(){alert('play first level and reset score');});
+
+prevb = cont.appendChild(document.createElement('div'));
+prevb.classList.add('but');
+prevb.style.left = '20px';
+prevb.style.top = '100%';
+//prevb.style.marginLeft = '-'+(prevb.offsetWidth+25);
+prevb.style.marginTop = '-'+(prevb.offsetHeight+20);
+prevb.style.lineHeight=prevb.offsetHeight+'px';
+prevb.innerHTML = 'Назад';
+prevb.onclick=back;
+
+prev = main;
+}
+
+
+var l1=null;
+var l2=null;
+var l3=null;
+var level=3;
+
+function levelmenu(){
+cont.innerHTML = '';//clear
+
+var box = cont.appendChild(document.createElement('div'));
+box.style.width = "100%";
+box.style.height = "60%";
+box.style.top = "30px";
+box.style.position = "absolute";
+box.style.float = "left";
+
+l1 = box.appendChild(document.createElement('div'));
+l1.classList.add('but1');
+l1.style.lineHeight=l1.offsetHeight+'px';
+l1.innerHTML = 'Уровень 1';
+l1.onclick=(function(){choose(this)});
+
+l2 = box.appendChild(document.createElement('div'));
+l2.classList.add('but1');
+l2.style.lineHeight=l2.offsetHeight+'px';
+l2.style.left = "32%";
+l2.innerHTML = 'Уровень 2';
+l2.onclick=(function(){choose(this)});
+
+l3 = box.appendChild(document.createElement('div'));
+l3.classList.add('but1');
+l3.classList.add('but2');
+l3.style.lineHeight=l1.offsetHeight+'px';
+l3.style.left = "64%";
+l3.innerHTML = 'Уровень 3';
+l3.onclick=(function(){choose(this)});
+
+playb = cont.appendChild(document.createElement('div'));
+playb.classList.add('but');
+playb.style.left = '100%';
+playb.style.top = '100%';
+playb.style.marginLeft = '-'+(playb.offsetWidth+25);
+playb.style.marginTop = '-'+(playb.offsetHeight+20);
+playb.style.lineHeight=playb.offsetHeight+'px';
+playb.innerHTML = 'Играть';
+playb.onclick=(function(){alert('play "'+level+'" level');});
+
+prevb = cont.appendChild(document.createElement('div'));
+prevb.classList.add('but');
+prevb.style.left = '20px';
+prevb.style.top = '100%';
+//prevb.style.marginLeft = '-'+(prevb.offsetWidth+25);
+prevb.style.marginTop = '-'+(prevb.offsetHeight+20);
+prevb.style.lineHeight=prevb.offsetHeight+'px';
+prevb.innerHTML = 'Назад';
+prevb.onclick=back;
+
+prev = playmenu;
+
+function choose(obj){
+l1.classList.remove('but2');
+l2.classList.remove('but2');
+l3.classList.remove('but2');
+obj.classList.add('but2');
+level=obj.innerHTML;
+}
+}
+
+function menuopt(){
+alert('menuopt');
+}
+
+function back(){
+if(prev == null)
+alert('quit app');
+else
+prev();
+}
+</script>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title></title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  </head>
+  <body style="overflow: hidden;" onselectstart="return false;" ondrag="return false;" ondragstart="return false;" oncontextmenu="return false;">
+		<div id="logView" style="position: absolute;right: 0px;top: 0px;bottom: 25px;width: 299px;z-index: 5000;">
+		</div>
+		<div id="logControlsView" style="position: absolute;right: 0px;bottom: 0px;width: 299px;height: 24px;z-index: 5000;">
+			<button id="prevLogPageBtn" style="position: absolute;left: 0px;bottom: 0px;height: 24px;">&LeftArrow;</button>
+			<button id="nextLogPageBtn" style="position: absolute;right: 0px;bottom: 0px;height: 24px;">&RightArrow;</button>
+		</div>
+		<div id="logInfoPicks" style="position: absolute;right: 20px;top: 0px;z-index: 5001;">
+		</div>
+
+		<div id="welcomeDiv" style="width:100%;position: absolute;z-index: 5001;display: none;">
+			<button type="button" style="margin-left: 50%;" title="let's start" onmouseup="initScene();">run engine</button>
+		</div>
+		<div id="mainView" style="left:0px;right: 300px;height: 100%;visibility: hidden;position: absolute;left: 0px;top: 0px;z-index: 1;overflow: hidden;">
+			<div id="levelView" style="position: absolute;left: 0px;top: 0px;">
+				<div id="mapBlocksLayer" style="position: absolute;left: 0px;top: 0px;visibility: visible;"></div>
+				<img id="mapLayer" style="position: absolute;width: 100%;height: 100%;left: 0px;top: 0px;" src="./assets/alpha.png" alt="map layer">
+				<div id="aosLayer" style="position: absolute;left: 0px;top: 0px;"></div>
+			</div>
+		</div>
+		<div id="MenuView" style="background-color: rgb(10, 10, 0); width: 190px; height: 375px; position: absolute; top: 320px; right:100px;z-index: 5002;">
+			<div id="information"       style="background-color: rgb(0, 0, 0);  position: absolute; right: 0px; left: 0px; bottom:380px;top: -75px;"></div>
+			<div id="menuCurrentTitle"       style="background-color: rgb(255, 0, 0);  position: absolute; right: 15px; left: 15px; bottom:340px;top: 15px;"></div>
+			<div id="menuCurrentFactoryIcon" style="background-color: rgb(127, 100, 10); position: absolute; right: 15px; left: 15px; bottom:240px; top: 40px;"></div>
+			<div id="menuItemsList" style="background-color: rgb(127, 127, 127); position: absolute; left: 15px; right: 15px; top: 145px; bottom: 15px; "></div>
+		</div>
+		<div id="RadarView" style="background-color: rgb(0, 10, 0); width: 136px; height: 80px; position: absolute; top: 150px; right:100px;z-index: 5002;">
+			<div id="displayRadar"       style="position: absolute; right: 15px; left: 15px; bottom:15px;top: 15px;"></div>
+		</div>
+		<div id="MenuMapEditView" style="background-color: rgb(50, 250, 50); width: 190px; height: 700px; position: absolute; top: 100px; right:100px;z-index: 5002; visibility:hidden;">
+			<div id="TopPanel" style="background-color: rgb(10, 10, 0); width: 180px; height: 100px; position: absolute;top: 5px; right:5px;z-index: 5002;"></div>
+			<div id="CentralPanel" style="background-color: rgb(10, 10, 0); width: 180px; height: 100px; position: absolute;top: 115px; right:5px;z-index: 5002;"></div>
+			<div id="BottomPanel" style="background-color: rgb(10, 10, 0); width: 180px; height: 375px; position: absolute;top: 225px; right:5px;z-index: 5002;"></div>
+		</div>
+		<div id="PopUpWindowViewDiv" style="width:100%; height:100%; position: absolute;z-index:5003;visibility:hidden;"></div>
+		<script type="module" src="dist/bundle.js"></script>
+	</body>
+</html>

@@ -1,0 +1,111 @@
+/**<!--
+ноя 15, 2011
+@author		Stepanov Dmitry
+@link     http://www.destinationworks.isgreat.org
+@link     mailto: dst.works@gmail.com
+-->*/
+<!DOCTYPE html>
+<html>
+  <head>
+    <title></title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  </head>
+
+	<!-- include here all required js files -->
+	<script src="com/model/net/connections/AJAXConnection.js" type="text/javascript"></script>
+	<script src="com/model/net/ServerProxy.js" type="text/javascript"></script>
+	<script src="com/model/net/commands/NetworkCommands.js" type="text/javascript"></script>
+	<script src="com/controller/UserInputController_.js" type="text/javascript"></script>
+
+	<!-- include here your js file with unit tests with main function runTests() -->
+	<script src="units/tests.js" type="text/javascript"></script>
+  <body>
+		<div>TESTS PROGRESS:</div>
+		<script>
+			function writeMessage(message, isValid){
+				document.write('<div style="padding: 2px;"><div style="background-color:'+(isValid ? "#00FF00" : "#FA8072")+';padding: 2px;">'+message+'</div></div>');
+			};
+			function comparisonArguments(returnedValue,expectedValue){
+				var result = true;
+
+				/*if(returnedValue == null || expectedValue == null){
+					if(returnedValue != expectedValue){
+						//return false;
+						result = false;
+					}
+				} else */if(returnedValue instanceof Function && expectedValue instanceof Function) {
+					result = true;
+				}	else if (returnedValue instanceof Object && expectedValue instanceof Object){
+					var returnedObjLength = 0;
+					var expectedObjLength = 0;
+
+					for(var i in returnedValue){
+						returnedObjLength++;
+					}
+					for(var j in expectedValue){
+						expectedObjLength++;
+					}
+					if(returnedObjLength != expectedObjLength){
+						result = false;
+					} else {
+						for(var key in returnedValue){
+							var returnedObj = returnedValue[key];
+							var expectedObj = expectedValue[key];
+
+							if(!comparisonArguments(returnedObj,expectedObj)){
+								result = false;
+								break;
+							}
+						}
+
+					}
+				} else 	if(returnedValue === expectedValue){
+					result = true;
+				} else {
+					result = false;
+				}
+				return result;
+			};
+			function addAssertEquals(funcToExecute, expectedValue, message){
+				var isValid = false;
+				var returnedValue;
+				var errorMessage = null;
+				try{
+					returnedValue = funcToExecute();
+				} catch(err){
+					errorMessage = err.message;
+				}
+				isValid = errorMessage == null && comparisonArguments(returnedValue,expectedValue);
+				writeMessage(message + " => " + (errorMessage == null ? returnedValue.toString() + ", expected: " + expectedValue.toString() : "interrupted."), isValid);
+				if(!isValid){
+					throw new Error("TESTING FAILED. Reason: " + (errorMessage ? ("error - " + errorMessage) : "not equals"));
+				}
+			};
+
+
+			function execute(testFunction){
+				var testingFailed = false;
+				var testingResultMessage = false;
+				try{
+					////////////////////////
+					//////////////////////// BEGIN
+					////////////////////////
+
+					testFunction();
+
+					////////////////////////
+					//////////////////////// END
+					////////////////////////
+				}catch(err){
+					testingFailed = true;
+					testingResultMessage = err.message;
+				}
+				if(!testingFailed){
+					testingResultMessage = "TESTED SUCCESSFULLY";
+				}
+				writeMessage(testingResultMessage, !testingFailed);
+			}
+			execute(runTests);
+		</script>
+  </body>
+</html>
