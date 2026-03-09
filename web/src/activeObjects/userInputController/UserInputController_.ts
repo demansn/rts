@@ -222,7 +222,7 @@ function onMouseUp(e) {
 					p1 = p1.parentNode;
 					if(p1){
 						var obj = globals.pc.objById[p1.id];
-						if(obj && globals.pc.isUnit(obj) || globals.pc.isBuiding(obj)){
+						if(obj && (globals.pc.isUnit(obj) || globals.pc.isBuiding(obj))){
 							target = p1;
 							break;
 						}
